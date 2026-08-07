@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Animasi garis bawah untuk menu */
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #fff;
+            transition: width 0.3s;
+            margin-top: 2px;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-[#f2fbf5] flex flex-col min-h-screen font-sans text-gray-800 selection:bg-emerald-200 selection:text-emerald-900">
+
+    <!-- Navbar dengan efek kaca (backdrop-blur) -->
+    <header class="bg-emerald-600/90 backdrop-blur-md text-white shadow-sm sticky top-0 z-50 border-b border-emerald-400/30">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-extrabold tracking-wide drop-shadow-md">
+                <a href="/" class="flex items-center gap-2 hover:scale-105 transition-transform">
+                    <div class="bg-white text-emerald-600 p-1.5 rounded-xl shadow-inner">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                    Toko Ariesta
+                </a>
+            </h1>
+            
+            <ul class="hidden md:flex space-x-8 font-medium">
+                <li><a href="/" class="nav-link text-emerald-50 transition">Beranda</a></li>
+                <li><a href="/produk" class="nav-link text-emerald-50 transition">Produk</a></li>
+                <li><a href="/tanya-ai" class="nav-link text-emerald-50 transition">Tanya AI</a></li>
+            </ul>
+
+            <button id="hamburger-btn" class="md:hidden focus:outline-none p-2 bg-emerald-700/50 rounded-lg" aria-label="Buka Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
+
+        <!-- Mobile Menu (Lebih estetik) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-emerald-700/95 backdrop-blur-md px-4 py-4 space-y-3 rounded-b-2xl shadow-xl absolute w-full border-t border-emerald-500/50">
+            <a href="/" class="block hover:bg-emerald-600 p-3 rounded-xl transition font-medium text-center border border-transparent hover:border-emerald-400">🏠 Beranda</a>
+            <a href="/produk" class="block hover:bg-emerald-600 p-3 rounded-xl transition font-medium text-center border border-transparent hover:border-emerald-400">🛍️ Produk</a>
+            <a href="/tanya-ai" class="block hover:bg-emerald-600 p-3 rounded-xl transition font-medium text-center border border-transparent hover:border-emerald-400">✨ Tanya AI</a>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-10">

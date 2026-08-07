@@ -1,0 +1,67 @@
+<%- include('partials/header') %>
+
+<section class="max-w-3xl mx-auto mb-10">
+    <div class="text-center mb-6">
+        <h2 class="text-3xl font-extrabold text-emerald-950">Ngobrol Sama Asisten AI</h2>
+        <p class="text-emerald-600">Tanya stok, cek harga, atau minta rekomendasi resep masakan!</p>
+    </div>
+
+    <!-- Jendela Chat -->
+    <div class="bg-white rounded-[2.5rem] shadow-[0_10px_40px_rgb(0,0,0,0.08)] border-2 border-white overflow-hidden flex flex-col h-[550px] relative">
+        
+        <header class="bg-emerald-600/95 backdrop-blur-md text-white p-5 flex items-center gap-4 z-10 shadow-sm">
+            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-inner relative">
+                <span class="text-2xl">✨</span>
+                <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-400 border-2 border-white rounded-full"></span>
+            </div>
+            <div>
+                <h2 class="font-bold text-xl drop-shadow-sm">AriestaBot</h2>
+                <p class="text-xs text-emerald-100 font-medium">Asisten Cerdas Toko Sembako</p>
+            </div>
+        </header>
+
+        <!-- Area Pesan (Background ada pola tipis) -->
+        <div class="flex-grow p-6 overflow-y-auto space-y-6" style="background-color: #f8fdfa; background-image: radial-gradient(#d1fae5 1px, transparent 1px); background-size: 20px 20px;">
+            
+            <!-- Tanggal -->
+            <div class="text-center">
+                <span class="bg-emerald-100/50 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm">Hari Ini</span>
+            </div>
+
+            <!-- Bubble Chat AI -->
+            <div class="flex items-end gap-2">
+                <div class="w-8 h-8 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-full flex-shrink-0 flex items-center justify-center text-sm shadow-md text-white">✨</div>
+                <div class="bg-white border border-emerald-100 text-gray-700 rounded-3xl rounded-bl-none px-5 py-3.5 max-w-[80%] shadow-sm">
+                    <p class="font-medium text-emerald-950 mb-1">Halo kak! Selamat datang di Toko Ariesta. 🌿</p>
+                    <p class="text-sm">Ada yang bisa dibantu? Kakak bisa tanya soal harga gula, beras, atau sekadar nanya toko buka jam berapa.</p>
+                </div>
+            </div>
+
+            <!-- Chips Rekomendasi (Visual Saja) -->
+            <div class="pl-10 flex flex-wrap gap-2">
+                <span class="text-xs font-bold text-emerald-600 bg-white border border-emerald-200 px-3 py-1.5 rounded-full cursor-pointer hover:bg-emerald-50 transition shadow-sm">"Beras 5kg ada?"</span>
+                <span class="text-xs font-bold text-emerald-600 bg-white border border-emerald-200 px-3 py-1.5 rounded-full cursor-pointer hover:bg-emerald-50 transition shadow-sm">"Toko tutup jam berapa?"</span>
+            </div>
+        </div>
+
+        <!-- Form Input -->
+        <div class="bg-white/90 backdrop-blur-md p-4 border-t border-emerald-50 z-10">
+            <form id="chat-form" action="#" method="POST" class="flex gap-3 relative items-center bg-gray-50 border-2 border-emerald-100 rounded-full p-1.5 focus-within:border-emerald-400 focus-within:bg-white transition-all shadow-inner">
+                <input 
+                    type="text" 
+                    id="chat-input" 
+                    name="question"
+                    placeholder="Ketik pesanmu di sini..." 
+                    class="flex-grow bg-transparent pl-5 pr-2 py-2 focus:outline-none text-emerald-950 font-medium placeholder-emerald-300"
+                    required
+                    autocomplete="off"
+                >
+                <button type="submit" class="bg-emerald-500 text-white p-2.5 w-11 h-11 rounded-full hover:bg-emerald-600 flex items-center justify-center focus:outline-none shadow-md transition transform hover:scale-105 flex-shrink-0">
+                    <svg class="w-5 h-5 -ml-1 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>
