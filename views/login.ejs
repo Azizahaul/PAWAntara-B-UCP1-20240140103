@@ -1,0 +1,57 @@
+<!-- File: views/login.ejs -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Toko Ariesta</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; margin-top: 100px;">
+
+    <h2>Login Admin</h2>
+    <form id="loginForm" style="display: inline-block; text-align: left; background: #f0f0f0; padding: 20px; border-radius: 8px;">
+        <div style="margin-bottom: 10px;">
+            <label>Username:</label><br>
+            <input type="text" id="username" required>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>Password:</label><br>
+            <input type="password" id="password" required>
+        </div>
+        <button type="submit">Login</button>
+        <p id="errorMsg" style="color: red;"></p>
+    </form>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault(); // FR-17: Cegah reload
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (!username || !password) {
+                errorMsg.innerText = "Username dan password tidak boleh kosong!";
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const result = await response.json();
+
+                if (response.ok && result.status === 'success') {
+                    window.location.href = '/dashboard'; // Redirect ke dashboard kalau sukses
+                } else {
+                    errorMsg.innerText = result.message;
+                }
+            } catch (err) {
+                errorMsg.innerText = "Terjadi kesalahan server.";
+            }
+        });
+    </script>
+</body>
+</html>

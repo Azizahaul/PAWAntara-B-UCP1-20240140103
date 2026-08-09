@@ -25,6 +25,63 @@ app.use((req, res, next) => {
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// File: app.js (Tambahkan di bawah middleware JSON)
+
+// ==========================================
+// SETUP SESSION & AUTH MIDDLEWARE
+// ==========================================
+app.use(session({
+    secret: 'kunci-rahasia-toko',
+    resave: false,
+    saveUninitialized: false
+}));
+
+// Middleware pelindung halaman & API khusus admin (FR-12)
+const requireLogin = (req, res, next) => {
+    if (req.session.userId) {
+        next(); // Lolos, silakan masuk
+    } else {
+        if (req.originalUrl.startsWith('/api/')) {
+            res.status(401).json({ status: 'error', message: 'Harus login dulu!' });
+        } else {
+            res.redirect('/login');
+        }
+    }
+};
+
+// ==========================================
+// ROUTE HALAMAN & API AUTH (FR-10, FR-11, FR-13)
+// ==========================================
+app.get('/login', (req, res) => {
+    if (req.session.userId) return res.redirect('/dashboard');
+    res.render('login'); // Pastikan kamu pakai ejs
+});
+
+app.post('/api/login', (req, res) => {
+    const { username, password } = req.body;
+    
+    // Validasi kosong
+    if (!username || !password) {
+        return res.status(400).json({ status: 'error', message: 'Isi username dan password!' });
+    }
+
+    // Cek kecocokan di database
+    const admin = db.admins.find(a => a.username === username && a.password === password);
+    
+    if (admin) {
+        req.session.userId = admin.username; // Buat sesi
+        res.json({ status: 'success', message: 'Login berhasil!' });
+    } else {
+        res.status(401).json({ status: 'error', message: 'Username atau password salah!' });
+    }
+});
+
+app.post('/api/logout', (req, res) => {
+    req.session.destroy(() => {
+        res.json({ status: 'success', message: 'Berhasil logout' });
+    });
+});
+
 // Import Data Dummy
 const products = require('./data/products');
 
