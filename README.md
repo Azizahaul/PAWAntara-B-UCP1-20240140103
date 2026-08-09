@@ -17,8 +17,10 @@
    cd PAWAntara-B-UCP1-20240140103
 Install DependensiBash
 npm install
+---
 Jalankan Server DevelopmentBash
 npm run dev
+---
 Server akan berjalan secara lokal di http://localhost:3000.
 📡 Daftar Endpoint REST API
 Method  Endpoint                Deskripsi                                Access
