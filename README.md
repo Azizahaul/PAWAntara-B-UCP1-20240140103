@@ -25,18 +25,7 @@ npm run dev
 ---
 Server akan berjalan secara lokal di http://localhost:3000.
 ---
-📡 Daftar Endpoint REST API
----
-Method --- Endpoint ---           Deskripsi ---                         Access
-GET ---    /api/products ---      Mengambil daftar seluruh produk sembako --- Public
-----------------------------------------------------------------------------------
-GET ---   /api/products/:id ---  Mengambil detail 1 produk berdasarkan ID --- Public
-POST    /api/chat           Mengirim pertanyaan ke AI dummy (AriestaBot)  Public
-POST    /api/login          Autentikasi / login akun admin                Public
-POST    /api/products       Menambahkan produk sembako baru               Admin
-PUT     /api/products/:id   Memperbarui data produk berdasarkan ID        Admin
-DELETE  /api/products/:id   Menghapus data produk berdasarkan ID          Admin
-POST    /api/logout         Keluar / logout dari sesi admin               Admin
+📡 Daftar Endpoint REST APIMethodEndpointDeskripsiAccessGET/api/productsMengambil daftar seluruh produk sembakoPublicGET/api/products/:idMengambil detail 1 produk berdasarkan IDPublicPOST/api/chatMengirim pertanyaan ke AI dummy (AriestaBot)PublicPOST/api/loginAutentikasi / login akun adminPublicPOST/api/productsMenambahkan produk sembako baruAdminPUT/api/products/:idMemperbarui data produk berdasarkan IDAdminDELETE/api/products/:idMenghapus data produk berdasarkan IDAdminPOST/api/logoutKeluar / logout dari sesi adminAdmin
 
 1.Halaman Beranda (/)
 <img width="1920" height="1200" alt="Cuplikan layar 2026-08-09 201032" src="https://github.com/user-attachments/assets/d4522ca7-bdd6-4111-b3aa-16d3e1b26588" />
