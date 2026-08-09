@@ -3,6 +3,28 @@ const express = require('express');
 const app = express();
 const port = 3000;
 
+// File: app.js (Tambahkan bagian ini di atas)
+const express = require('express');
+const app = express();
+const port = 3000;
+const session = require('express-session'); // Untuk fitur login nanti
+
+// Panggil "database" array kita
+const db = require('./data/db');
+
+// ==========================================
+// CUSTOM LOGGING MIDDLEWARE (FR-08)
+// ==========================================
+app.use((req, res, next) => {
+    const time = new Date().toLocaleTimeString('id-ID');
+    console.log(`[${time}] Request masuk: ${req.method} ${req.url}`);
+    next();
+});
+
+// Middleware bawaan untuk baca JSON
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 // Import Data Dummy
 const products = require('./data/products');
 
