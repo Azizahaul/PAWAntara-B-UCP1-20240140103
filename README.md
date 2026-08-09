@@ -26,10 +26,11 @@ npm run dev
 Server akan berjalan secara lokal di http://localhost:3000.
 ---
 📡 Daftar Endpoint REST API
-Method --- Endpoint ---           Deskripsi ---                         Access
-GET ---    /api/products ---      Mengambil daftar seluruh produk sembako       Public
 ---
-GET     /api/products/:id   Mengambil detail 1 produk berdasarkan ID      Public
+Method --- Endpoint ---           Deskripsi ---                         Access
+GET ---    /api/products ---      Mengambil daftar seluruh produk sembako --- Public
+----------------------------------------------------------------------------------
+GET ---   /api/products/:id ---  Mengambil detail 1 produk berdasarkan ID --- Public
 POST    /api/chat           Mengirim pertanyaan ke AI dummy (AriestaBot)  Public
 POST    /api/login          Autentikasi / login akun admin                Public
 POST    /api/products       Menambahkan produk sembako baru               Admin
