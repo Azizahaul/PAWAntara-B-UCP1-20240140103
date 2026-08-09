@@ -25,7 +25,7 @@ module.exports = {
             kategori: "Bumbu",
             harga: 16000,
             stok: 30,
-            gambar: "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=500&auto=format&fit=crop&q=60"
+            gambar: "https://images.unsplash.com/photo-1587049352847-4a222e784d38?w=500&auto=format&fit=crop&q=60"
         },
         {
             id: 4,
@@ -41,7 +41,7 @@ module.exports = {
             kategori: "Bumbu",
             harga: 12500,
             stok: 18,
-            gambar: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&auto=format&fit=crop&q=60"
+            gambar: "https://images.unsplash.com/photo-1627485937980-221c88ab04f9?w=500&auto=format&fit=crop&q=60"
         },
         {
             id: 6,
@@ -57,7 +57,7 @@ module.exports = {
             kategori: "Bumbu",
             harga: 24000,
             stok: 14,
-            gambar: "https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=500&auto=format&fit=crop&q=60"
+            gambar: "https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=500&auto=format&fit=crop&q=60"
         },
         {
             id: 8,
