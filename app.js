@@ -97,7 +97,6 @@ app.get('/dashboard', requireLogin, (req, res) => {
     res.render('dashboard', { title: 'Dashboard' });
 });
 
-
 // ==========================================
 // REST API ENDPOINTS (SESUAI KONTRAK)
 // ==========================================
@@ -146,7 +145,7 @@ app.get('/api/products/:id', (req, res) => {
 
 // 5. POST /api/products (Wajib Login - Tambah Produk)
 app.post('/api/products', requireLogin, (req, res) => {
-    const { nama, kategori, harga, stok } = req.body;
+    const { nama, kategori, harga, stok, gambar } = req.body;
     
     if (!nama || !harga || !stok) {
         return res.status(400).json({ status: 'error', message: 'Data produk tidak lengkap!' });
@@ -157,7 +156,8 @@ app.post('/api/products', requireLogin, (req, res) => {
         nama,
         kategori: kategori || 'Umum',
         harga: Number(harga),
-        stok: Number(stok)
+        stok: Number(stok),
+        gambar: gambar || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500'
     };
     
     db.products.push(newProduct);
@@ -171,7 +171,7 @@ app.post('/api/products', requireLogin, (req, res) => {
 // 6. PUT /api/products/:id (Wajib Login - Update Produk)
 app.put('/api/products/:id', requireLogin, (req, res) => {
     const id = parseInt(req.params.id);
-    const { nama, kategori, harga, stok } = req.body;
+    const { nama, kategori, harga, stok, gambar } = req.body;
     
     const index = db.products.findIndex(p => p.id === id);
     if (index === -1) {
@@ -183,7 +183,8 @@ app.put('/api/products/:id', requireLogin, (req, res) => {
         nama: nama || db.products[index].nama, 
         kategori: kategori || db.products[index].kategori, 
         harga: harga !== undefined ? Number(harga) : db.products[index].harga, 
-        stok: stok !== undefined ? Number(stok) : db.products[index].stok 
+        stok: stok !== undefined ? Number(stok) : db.products[index].stok,
+        gambar: gambar || db.products[index].gambar
     };
     
     res.json({ 
