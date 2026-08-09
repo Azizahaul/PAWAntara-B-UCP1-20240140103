@@ -205,6 +205,38 @@ app.delete('/api/products/:id', requireLogin, (req, res) => {
     res.json({ status: 'success', message: 'Produk berhasil dihapus' });
 });
 
+// File: app.js (Tambahkan di bawah CRUD Produk)
+
+// ==========================================
+// ENDPOINT CHAT AI DUMMY (FR-14)
+// ==========================================
+app.post('/api/chat', (req, res) => {
+    // Ubah pesan jadi huruf kecil agar mudah dicocokkan (Keyword Matching)
+    const pesan = req.body.pesan ? req.body.pesan.toLowerCase() : "";
+    
+    // Validasi input kosong (FR-17 versi backend)
+    if (!pesan) {
+        return res.status(400).json({ status: 'error', message: 'Pesan tidak boleh kosong' });
+    }
+
+    let balasan = "Maaf, Ibu Aries sedang menata stok. Silakan tanya tentang jam buka, ongkir, pembayaran, atau stok barang ya!";
+
+    // Logika balasan if-else sesuai soal
+    if (pesan.includes('jam') || pesan.includes('buka') || pesan.includes('tutup')) {
+        balasan = "Toko Ariesta buka setiap hari mulai pukul 07.00 sampai 21.00 WIB.";
+    } else if (pesan.includes('ongkir') || pesan.includes('antar') || pesan.includes('kirim')) {
+        balasan = "Gratis ongkir untuk jarak di bawah 3km dari toko ya kak!";
+    } else if (pesan.includes('bayar') || pesan.includes('pembayaran') || pesan.includes('qris')) {
+        balasan = "Kami melayani pembayaran secara tunai, transfer bank, dan QRIS.";
+    } else if (pesan.includes('stok') || pesan.includes('ada') || pesan.includes('habis')) {
+        balasan = "Stok selalu di-update. Silakan langsung cek ke halaman Produk di website ini.";
+    }
+
+    // Response selalu konsisten format JSON
+    res.json({ status: 'success', data: { reply: balasan } });
+});
+
+
 // Jalankan Server
 app.listen(port, () => {
     console.log(`Server berjalan di http://localhost:${port}`);
