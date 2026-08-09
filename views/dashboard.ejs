@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Toko Ariesta</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; background-color: #f0fdf4; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #10b981; color: white; }
+        .form-group { margin-bottom: 10px; }
+        .form-group input { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { cursor: pointer; padding: 8px 12px; border: none; border-radius: 4px; }
+        .btn-green { background: #10b981; color: white; }
+        .btn-red { background: #ef4444; color: white; }
+        .btn-yellow { background: #f59e0b; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2 style="color: #047857;">Dashboard Ibu Aries 🛒</h2>
+            <button id="logoutBtn" class="btn-red">Logout</button>
+        </div>
+
+        <div style="background: #f9f9f9; padding: 15px; border-radius: 5px; margin-bottom: 20px; border: 1px solid #ddd;">
+            <h3 id="formTitle">Tambah Produk Baru</h3>
+            <form id="formProduk">
+                <input type="hidden" id="productId">
+                <div class="form-group"><input type="text" id="nama" placeholder="Nama Produk" required></div>
+                <div class="form-group"><input type="text" id="kategori" placeholder="Kategori" required></div>
+                <div class="form-group"><input type="number" id="harga" placeholder="Harga" required></div>
+                <div class="form-group"><input type="number" id="stok" placeholder="Stok" required></div>
+                
+                <button type="submit" class="btn-green">Simpan Produk</button>
+                <button type="button" id="cancelEdit" class="btn-red" style="display:none;">Batal Edit</button>
+            </form>
+            <p id="formPesan" style="color: red; margin-top: 10px;"></p>
+        </div>
+
+        <h3>Daftar Produk</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody id="tabelBody">
+                <!-- Data produk akan dimuat di sini oleh JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // --- LOGOUT LOGIC ---
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            await fetch('/api/logout', { method: 'POST' });
+            window.location.href = '/login';
+        });
+
+        // --- LOAD DATA PRODUK ---
+        async function loadProducts() {
+            try {
+                const res = await fetch('/api/products');
+                const json = await res.json();
+                const tbody = document.getElementById('tabelBody');
+                tbody.innerHTML = '';
+                
+                json.data.forEach(p => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td>${p.id}</td>
+                            <td>${p.nama}</td>
+                            <td>${p.kategori}</td>
+                            <td>Rp ${p.harga}</td>
+                            <td>${p.stok}</td>
+                            <td>
+                                <button class="btn-yellow" onclick="editProduct(${p.id}, '${p.nama}', '${p.kategori}', ${p.harga}, ${p.stok})">Edit</button>
+                                <button class="btn-red" onclick="deleteProduct(${p.id})">Hapus</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } catch (err) { console.error("Gagal load data", err); }
+        }
+
+        // --- TAMBAH / UPDATE PRODUK ---
+        document.getElementById('formProduk').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('productId').value;
+            const nama = document.getElementById('nama').value.trim();
+            const kategori = document.getElementById('kategori').value.trim();
+            const harga = document.getElementById('harga').value;
+            const stok = document.getElementById('stok').value;
+            const pesan = document.getElementById('formPesan');
+
+            if (!nama || !kategori || !harga || !stok) {
+                pesan.innerText = "Semua field harus diisi!"; return;
+            }
+
+            const url = id ? `/api/products/${id}` : '/api/products';
+            const method = id ? 'PUT' : 'POST';
+
+            try {
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nama, kategori, harga, stok })
+                });
+                
+                if (res.ok) {
+                    document.getElementById('formProduk').reset();
+                    document.getElementById('productId').value = '';
+                    document.getElementById('formTitle').innerText = 'Tambah Produk Baru';
+                    document.getElementById('cancelEdit').style.display = 'none';
+                    pesan.innerText = '';
+                    loadProducts(); 
+                } else {
+                    const json = await res.json();
+                    pesan.innerText = json.message || "Gagal menyimpan data";
+                }
+            } catch (err) { pesan.innerText = "Error server"; }
+        });
+
+        // --- KLIK EDIT ---
+        window.editProduct = (id, nama, kategori, harga, stok) => {
+            document.getElementById('formTitle').innerText = 'Edit Produk ID: ' + id;
+            document.getElementById('productId').value = id;
+            document.getElementById('nama').value = nama;
+            document.getElementById('kategori').value = kategori;
+            document.getElementById('harga').value = harga;
+            document.getElementById('stok').value = stok;
+            document.getElementById('cancelEdit').style.display = 'inline-block';
+        };
+
+        document.getElementById('cancelEdit').addEventListener('click', () => {
+            document.getElementById('formProduk').reset();
+            document.getElementById('productId').value = '';
+            document.getElementById('formTitle').innerText = 'Tambah Produk Baru';
+            document.getElementById('cancelEdit').style.display = 'none';
+        });
+
+        // --- HAPUS PRODUK ---
+        window.deleteProduct = async (id) => {
+            if(confirm('Yakin ingin menghapus produk ini?')) {
+                await fetch(`/api/products/${id}`, { method: 'DELETE' });
+                loadProducts();
+            }
+        };
+
+        loadProducts();
+    </script>
+</body>
+</html>

@@ -20,15 +20,15 @@
             </div>
         </header>
 
-        <!-- Area Pesan (Background ada pola tipis) -->
-        <div class="flex-grow p-6 overflow-y-auto space-y-6" style="background-color: #f8fdfa; background-image: radial-gradient(#d1fae5 1px, transparent 1px); background-size: 20px 20px;">
+        <!-- Area Pesan (Ditambahkan ID: chat-messages) -->
+        <div id="chat-messages" class="flex-grow p-6 overflow-y-auto space-y-6" style="background-color: #f8fdfa; background-image: radial-gradient(#d1fae5 1px, transparent 1px); background-size: 20px 20px;">
             
             <!-- Tanggal -->
             <div class="text-center">
                 <span class="bg-emerald-100/50 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm">Hari Ini</span>
             </div>
 
-            <!-- Bubble Chat AI -->
+            <!-- Bubble Chat AI Awal -->
             <div class="flex items-end gap-2">
                 <div class="w-8 h-8 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-full flex-shrink-0 flex items-center justify-center text-sm shadow-md text-white">✨</div>
                 <div class="bg-white border border-emerald-100 text-gray-700 rounded-3xl rounded-bl-none px-5 py-3.5 max-w-[80%] shadow-sm">
@@ -37,16 +37,16 @@
                 </div>
             </div>
 
-            <!-- Chips Rekomendasi (Visual Saja) -->
-            <div class="pl-10 flex flex-wrap gap-2">
-                <span class="text-xs font-bold text-emerald-600 bg-white border border-emerald-200 px-3 py-1.5 rounded-full cursor-pointer hover:bg-emerald-50 transition shadow-sm">"Beras 5kg ada?"</span>
-                <span class="text-xs font-bold text-emerald-600 bg-white border border-emerald-200 px-3 py-1.5 rounded-full cursor-pointer hover:bg-emerald-50 transition shadow-sm">"Toko tutup jam berapa?"</span>
+            <!-- Chips Rekomendasi (Bisa diklik) -->
+            <div class="pl-10 flex flex-wrap gap-2" id="chip-container">
+                <span onclick="sendChipMessage('Beras 5kg ada?')" class="chip-btn text-xs font-bold text-emerald-600 bg-white border border-emerald-200 px-3 py-1.5 rounded-full cursor-pointer hover:bg-emerald-50 transition shadow-sm">"Beras 5kg ada?"</span>
+                <span onclick="sendChipMessage('Toko tutup jam berapa?')" class="chip-btn text-xs font-bold text-emerald-600 bg-white border border-emerald-200 px-3 py-1.5 rounded-full cursor-pointer hover:bg-emerald-50 transition shadow-sm">"Toko tutup jam berapa?"</span>
             </div>
         </div>
 
         <!-- Form Input -->
         <div class="bg-white/90 backdrop-blur-md p-4 border-t border-emerald-50 z-10">
-            <form id="chat-form" action="#" method="POST" class="flex gap-3 relative items-center bg-gray-50 border-2 border-emerald-100 rounded-full p-1.5 focus-within:border-emerald-400 focus-within:bg-white transition-all shadow-inner">
+            <form id="chat-form" class="flex gap-3 relative items-center bg-gray-50 border-2 border-emerald-100 rounded-full p-1.5 focus-within:border-emerald-400 focus-within:bg-white transition-all shadow-inner">
                 <input 
                     type="text" 
                     id="chat-input" 
@@ -63,5 +63,87 @@
         </div>
     </div>
 </section>
+
+<!-- Script Interaksi Fetch API -->
+<script>
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatMessages = document.getElementById('chat-messages');
+
+    // Fungsi kirim pesan lewat Chips Rekomendasi
+    function sendChipMessage(text) {
+        chatInput.value = text;
+        submitChat(text);
+    }
+
+    // Event Handling Form Submit (FR-17)
+    chatForm.addEventListener('submit', async (e) => {
+        e.preventDefault(); // Mencegah reload halaman
+        const message = chatInput.value.trim();
+        if (message) {
+            await submitChat(message);
+        }
+    });
+
+    async function submitChat(pesan) {
+        // 1. Tampilkan Bubble Chat Pelanggan di DOM
+        appendUserBubble(pesan);
+        chatInput.value = ''; // Reset input
+        scrollToBottom();
+
+        try {
+            // 2. Panggil API POST /api/chat lewat Fetch API (FR-14 & FR-16)
+            const response = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ pesan: pesan })
+            });
+
+            const result = await response.json();
+
+            // 3. Tampilkan Balasan AI di DOM
+            if (response.ok && result.status === 'success') {
+                appendAIBubble(result.data.reply);
+            } else {
+                appendAIBubble("Maaf, terjadi gangguan pada respon AI.");
+            }
+        } catch (error) {
+            appendAIBubble("Maaf, server gagal merespons. Coba lagi nanti ya.");
+            console.error(error);
+        }
+
+        scrollToBottom();
+    }
+
+    // Helper: Render Bubble User
+    function appendUserBubble(text) {
+        const html = `
+            <div class="flex items-end justify-end gap-2">
+                <div class="bg-emerald-600 text-white rounded-3xl rounded-br-none px-5 py-3.5 max-w-[80%] shadow-sm">
+                    <p class="text-sm font-medium">${text}</p>
+                </div>
+            </div>
+        `;
+        chatMessages.insertAdjacentHTML('beforeend', html);
+    }
+
+    // Helper: Render Bubble AI
+    function appendAIBubble(text) {
+        const html = `
+            <div class="flex items-end gap-2">
+                <div class="w-8 h-8 bg-gradient-to-br from-emerald-400 to-teal-500 rounded-full flex-shrink-0 flex items-center justify-center text-sm shadow-md text-white">✨</div>
+                <div class="bg-white border border-emerald-100 text-gray-700 rounded-3xl rounded-bl-none px-5 py-3.5 max-w-[80%] shadow-sm">
+                    <p class="text-sm">${text}</p>
+                </div>
+            </div>
+        `;
+        chatMessages.insertAdjacentHTML('beforeend', html);
+    }
+
+    // Helper: Auto scroll ke pesan terbawah
+    function scrollToBottom() {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+</script>
 
 <%- include('partials/footer') %>
