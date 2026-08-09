@@ -139,6 +139,72 @@ app.get('/api/products', (req, res) => {
     });
 });
 
+// File: app.js (Tambahkan sebelum app.listen)
+
+// ==========================================
+// ENDPOINT CRUD PRODUK (FR-09, FR-15)
+// ==========================================
+
+// 1. GET Semua Produk (Bisa diakses publik tanpa login)
+app.get('/api/products', (req, res) => {
+    res.json({ status: 'success', data: db.products });
+});
+
+// 2. POST Tambah Produk Baru (Wajib Login)
+app.post('/api/products', requireLogin, (req, res) => {
+    const { nama, kategori, harga, stok } = req.body;
+    
+    if (!nama || !kategori || !harga || !stok) {
+        return res.status(400).json({ status: 'error', message: 'Data produk tidak lengkap!' });
+    }
+
+    const newProduct = {
+        id: db.products.length > 0 ? Math.max(...db.products.map(p => p.id)) + 1 : 1, // Auto-increment ID
+        nama,
+        kategori,
+        harga: Number(harga),
+        stok: Number(stok)
+    };
+    
+    db.products.push(newProduct);
+    res.json({ status: 'success', message: 'Produk berhasil ditambahkan', data: newProduct });
+});
+
+// 3. PUT Update Produk (Wajib Login)
+app.put('/api/products/:id', requireLogin, (req, res) => {
+    const id = parseInt(req.params.id);
+    const { nama, kategori, harga, stok } = req.body;
+    
+    const index = db.products.findIndex(p => p.id === id);
+    if (index === -1) {
+        return res.status(404).json({ status: 'error', message: 'Produk tidak ditemukan' });
+    }
+    
+    // Update data produk di array
+    db.products[index] = { 
+        ...db.products[index], 
+        nama: nama || db.products[index].nama, 
+        kategori: kategori || db.products[index].kategori, 
+        harga: harga !== undefined ? Number(harga) : db.products[index].harga, 
+        stok: stok !== undefined ? Number(stok) : db.products[index].stok 
+    };
+    
+    res.json({ status: 'success', message: 'Produk berhasil diubah', data: db.products[index] });
+});
+
+// 4. DELETE Hapus Produk (Wajib Login)
+app.delete('/api/products/:id', requireLogin, (req, res) => {
+    const id = parseInt(req.params.id);
+    const index = db.products.findIndex(p => p.id === id);
+    
+    if (index === -1) {
+        return res.status(404).json({ status: 'error', message: 'Produk tidak ditemukan' });
+    }
+    
+    db.products.splice(index, 1);
+    res.json({ status: 'success', message: 'Produk berhasil dihapus' });
+});
+
 // Jalankan Server
 app.listen(port, () => {
     console.log(`Server berjalan di http://localhost:${port}`);
