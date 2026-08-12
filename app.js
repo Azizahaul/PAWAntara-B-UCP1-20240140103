@@ -153,8 +153,12 @@ app.get('/api/products/:id', (req, res) => {
 app.post('/api/products', requireLogin, (req, res) => {
     const { nama, kategori, harga, stok, gambar } = req.body;
     
-    if (!nama || !harga || !stok) {
-        return res.status(400).json({ status: 'error', message: 'Data produk tidak lengkap!' });
+    // Validasi diperbarui: Link gambar sekarang WAJIB diisi
+    if (!nama || !harga || !stok || !gambar) {
+        return res.status(400).json({ 
+            status: 'error', 
+            message: 'Data produk tidak lengkap! Nama, harga, stok, dan link gambar wajib diisi.' 
+        });
     }
 
     const newProduct = {
@@ -163,7 +167,7 @@ app.post('/api/products', requireLogin, (req, res) => {
         kategori: kategori || 'Umum',
         harga: Number(harga),
         stok: Number(stok),
-        gambar: gambar || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500'
+        gambar: gambar // Menggunakan link gambar murni dari input
     };
     
     db.products.push(newProduct);
