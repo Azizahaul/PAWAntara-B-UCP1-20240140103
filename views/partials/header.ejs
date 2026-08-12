@@ -40,7 +40,7 @@
                 <li><a href="/produk" class="nav-link text-emerald-50 transition">Produk</a></li>
                 <li><a href="/tanya-ai" class="nav-link text-emerald-50 transition">Tanya AI</a></li>
                 <li>
-                    <% if (user) { %>
+                    <% if (locals.user) { %>
                         <a href="/dashboard" class="bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2 rounded-xl text-sm font-semibold transition border border-emerald-400/40 shadow-sm flex items-center gap-1.5">
                             ⚙️ Dashboard
                         </a>
@@ -64,7 +64,7 @@
             <a href="/" class="block hover:bg-emerald-600 p-3 rounded-xl transition font-medium text-center border border-transparent hover:border-emerald-400">🏠 Beranda</a>
             <a href="/produk" class="block hover:bg-emerald-600 p-3 rounded-xl transition font-medium text-center border border-transparent hover:border-emerald-400">🛍️ Produk</a>
             <a href="/tanya-ai" class="block hover:bg-emerald-600 p-3 rounded-xl transition font-medium text-center border border-transparent hover:border-emerald-400">✨ Tanya AI</a>
-            <% if (user) { %>
+            <% if (locals.user) { %>
                 <a href="/dashboard" class="block bg-emerald-900 p-3 rounded-xl transition font-medium text-center border border-emerald-400 text-white">⚙️ Dashboard Admin</a>
             <% } else { %>
                 <a href="/login" class="block bg-white text-emerald-800 p-3 rounded-xl transition font-semibold text-center shadow-md">🔑 Login Admin</a>
