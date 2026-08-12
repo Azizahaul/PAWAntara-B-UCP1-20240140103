@@ -25,6 +25,10 @@ npm run dev
 ---
 Server akan berjalan secara lokal di http://localhost:3000.
 ---
+Username: admin
+---
+Password: password123
+---
 ## 📡 Daftar Endpoint REST API
 
 | Method | Endpoint | Deskripsi | Access |
@@ -44,6 +48,9 @@ Server akan berjalan secara lokal di http://localhost:3000.
 <img width="1920" height="1200" alt="Cuplikan layar 2026-08-09 201046" src="https://github.com/user-attachments/assets/4189bd06-f283-40a3-b7b1-c14c67950965" />
 3.Halaman Tanya AI (/tanya-ai)
 <img width="1920" height="1200" alt="Cuplikan layar 2026-08-09 201109" src="https://github.com/user-attachments/assets/d02190cb-38fa-40e3-870b-72af9af88d66" />
+4.Login admin
+<img width="1920" height="1200" alt="Cuplikan layar 2026-08-12 235322" src="https://github.com/user-attachments/assets/57b1c8bf-fbbc-4f41-aeac-e5b893abd633" />
+
 
 B. Pengujian REST API (Postman)
 1.GET /api/products (Ambil Semua Produk)
