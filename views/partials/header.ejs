@@ -35,10 +35,21 @@
                 </a>
             </h1>
             
-            <ul class="hidden md:flex space-x-8 font-medium">
+            <ul class="hidden md:flex items-center space-x-8 font-medium">
                 <li><a href="/" class="nav-link text-emerald-50 transition">Beranda</a></li>
                 <li><a href="/produk" class="nav-link text-emerald-50 transition">Produk</a></li>
                 <li><a href="/tanya-ai" class="nav-link text-emerald-50 transition">Tanya AI</a></li>
+                <li>
+                    <% if (user) { %>
+                        <a href="/dashboard" class="bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2 rounded-xl text-sm font-semibold transition border border-emerald-400/40 shadow-sm flex items-center gap-1.5">
+                            ⚙️ Dashboard
+                        </a>
+                    <% } else { %>
+                        <a href="/login" class="bg-white text-emerald-700 hover:bg-emerald-50 px-4 py-2 rounded-xl text-sm font-semibold transition shadow-md flex items-center gap-1.5">
+                            🔑 Login Admin
+                        </a>
+                    <% } %>
+                </li>
             </ul>
 
             <button id="hamburger-btn" class="md:hidden focus:outline-none p-2 bg-emerald-700/50 rounded-lg" aria-label="Buka Menu">
@@ -48,11 +59,16 @@
             </button>
         </nav>
 
-        <!-- Mobile Menu (Lebih estetik) -->
+        <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-emerald-700/95 backdrop-blur-md px-4 py-4 space-y-3 rounded-b-2xl shadow-xl absolute w-full border-t border-emerald-500/50">
             <a href="/" class="block hover:bg-emerald-600 p-3 rounded-xl transition font-medium text-center border border-transparent hover:border-emerald-400">🏠 Beranda</a>
             <a href="/produk" class="block hover:bg-emerald-600 p-3 rounded-xl transition font-medium text-center border border-transparent hover:border-emerald-400">🛍️ Produk</a>
             <a href="/tanya-ai" class="block hover:bg-emerald-600 p-3 rounded-xl transition font-medium text-center border border-transparent hover:border-emerald-400">✨ Tanya AI</a>
+            <% if (user) { %>
+                <a href="/dashboard" class="block bg-emerald-900 p-3 rounded-xl transition font-medium text-center border border-emerald-400 text-white">⚙️ Dashboard Admin</a>
+            <% } else { %>
+                <a href="/login" class="block bg-white text-emerald-800 p-3 rounded-xl transition font-semibold text-center shadow-md">🔑 Login Admin</a>
+            <% } %>
         </div>
     </header>
 

@@ -30,6 +30,12 @@ app.use(session({
     saveUninitialized: false
 }));
 
+// Pass status login user ke seluruh template EJS (Views)
+app.use((req, res, next) => {
+    res.locals.user = req.session ? req.session.userId : null;
+    next();
+});
+
 // ==========================================
 // AUTH MIDDLEWARE (Akses Login & Status 401)
 // ==========================================
